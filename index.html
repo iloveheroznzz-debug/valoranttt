@@ -110,11 +110,11 @@ li:hover {
 </header>
 
 <div class="tabs">
-  <button onclick="openMap('ascent')" class="active">Ascent</button>
-  <button onclick="openMap('bind')">Bind</button>
-  <button onclick="openMap('haven')">Haven</button>
-  <button onclick="openMap('split')">Split</button>
-  <button onclick="openMap('icebox')">Icebox</button>
+  <button onclick="openMap(event, 'ascent')" class="active">Ascent</button>
+  <button onclick="openMap(event, 'bind')">Bind</button>
+  <button onclick="openMap(event, 'haven')">Haven</button>
+  <button onclick="openMap(event, 'split')">Split</button>
+  <button onclick="openMap(event, 'icebox')">Icebox</button>
 </div>
 
 <div id="ascent" class="map show" style="background-image:url('https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt9c3fbd77bff1c7f4/5eb26f538c0f6e4a9c4b4e59/ascent.jpg')">
@@ -183,7 +183,7 @@ li:hover {
 </div>
 
 <script>
-function openMap(mapName) {
+function openMap(event, mapName) {
   const maps = document.querySelectorAll('.map');
   const tabs = document.querySelectorAll('.tabs button');
 
