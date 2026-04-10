@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valorant Maps</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;700&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Rajdhani', sans-serif;
+  background: #0b0f14;
+  color: white;
+}
+
+header {
+  text-align: center;
+  padding: 20px;
+  font-size: 28px;
+  font-weight: bold;
+  background: black;
+  border-bottom: 2px solid #ff4655;
+}
+
+.tabs {
+  display: flex;
+  overflow-x: auto;
+  background: #111;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 15px;
+  background: none;
+  border: none;
+  color: #aaa;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 16px;
+}
+
+.tabs button.active {
+  color: white;
+  border-bottom: 3px solid #ff4655;
+}
+
+.tabs button:hover {
+  background: #1a1a1a;
+}
+
+.map {
+  display: none;
+  min-height: 90vh;
+  padding: 40px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.map::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+}
+
+.map-content {
+  position: relative;
+  z-index: 2;
+  max-width: 400px;
+}
+
+.map h2 {
+  font-size: 32px;
+  color: #ff4655;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  padding: 10px;
+  margin: 5px 0;
+  background: rgba(255,255,255,0.05);
+  border-left: 3px solid #ff4655;
+  transition: 0.3s;
+}
+
+li:hover {
+  transform: translateX(10px);
+  background: rgba(255,70,85,0.2);
+}
+
+.show {
+  display: block;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  
+</header>
+
+<div class="tabs">
+  <button onclick="openMap('ascent')" class="active">Ascent</button>
+  <button onclick="openMap('bind')">Bind</button>
+  <button onclick="openMap('haven')">Haven</button>
+  <button onclick="openMap('split')">Split</button>
+  <button onclick="openMap('icebox')">Icebox</button>
+</div>
+
+<div id="ascent" class="map show" style="background-image:url('https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt9c3fbd77bff1c7f4/5eb26f538c0f6e4a9c4b4e59/ascent.jpg')">
+  <div class="map-content">
+    <h2>ASCENT</h2>
+    <ul>
+      <li>Jett</li>
+      <li>Omen</li>
+      <li>Sova</li>
+      <li>Killjoy</li>
+      <li>KAY/O</li>
+    </ul>
+  </div>
+</div>
+
+<div id="bind" class="map" style="background-image:url('https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt8b7b3b2f06e8c5a6/5eb26f538c0f6e4a9c4b4e58/bind.jpg')">
+  <div class="map-content">
+    <h2>BIND</h2>
+    <ul>
+      <li>Raze</li>
+      <li>Brimstone</li>
+      <li>Skye</li>
+      <li>Cypher</li>
+      <li>Viper</li>
+    </ul>
+  </div>
+</div>
+
+<div id="haven" class="map" style="background-image:url('https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt0c2d7e5a1b2e7c6c/5eb26f538c0f6e4a9c4b4e5a/haven.jpg')">
+  <div class="map-content">
+    <h2>HAVEN</h2>
+    <ul>
+      <li>Jett</li>
+      <li>Omen</li>
+      <li>Sova</li>
+      <li>Killjoy</li>
+      <li>Breach</li>
+    </ul>
+  </div>
+</div>
+
+<div id="split" class="map" style="background-image:url('https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt9f6c1c9e2e3e9a91/5eb26f538c0f6e4a9c4b4e5b/split.jpg')">
+  <div class="map-content">
+    <h2>SPLIT</h2>
+    <ul>
+      <li>Raze</li>
+      <li>Omen</li>
+      <li>Cypher</li>
+      <li>Skye</li>
+      <li>Killjoy</li>
+    </ul>
+  </div>
+</div>
+
+<div id="icebox" class="map" style="background-image:url('https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt5a674b2e4e7e3f2c/5ff8a9b0c3b7f84a9c5c0d8a/icebox.jpg')">
+  <div class="map-content">
+    <h2>ICEBOX</h2>
+    <ul>
+      <li>Jett</li>
+      <li>Viper</li>
+      <li>Sova</li>
+      <li>Killjoy</li>
+      <li>Sage</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+function openMap(mapName) {
+  const maps = document.querySelectorAll('.map');
+  const tabs = document.querySelectorAll('.tabs button');
+
+  maps.forEach(m => m.classList.remove('show'));
+  tabs.forEach(t => t.classList.remove('active'));
+
+  document.getElementById(mapName).classList.add('show');
+  event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>
